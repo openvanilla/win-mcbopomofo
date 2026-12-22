@@ -27,11 +27,11 @@
 #include <cctype>
 #include <stdexcept>
 
+#include "Engine/UTF8Helper.h"
 #include "Tokens/Digits.h"
 #include "Tokens/FullWidthPunctuation.h"
 #include "Tokens/HalfWidthPunctuation.h"
 #include "Tokens/Letter.h"
-#include "Engine/UTF8Helper.h"
 
 namespace McBopomofo {
 
@@ -245,7 +245,7 @@ std::optional<std::string> br2t_HandleLettersState(StringCursor& cursor,
   bool isUppercase = false;
   size_t consumed = 1;
   std::string prefix = (type == BrailleType::ASCII) ? "," : "⠠";
-  if (substring == prefix) {
+  if (substring == prefix && cursor.remaining() > 1) {
     isUppercase = true;
     substring = cursor.peek(1);
     consumed = 2;
